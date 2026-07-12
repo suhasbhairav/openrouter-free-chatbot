@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "OpenRouter Free Chatbot",
+  title: "Suhas Bhairav OpenRouter Free Chat",
   description:
     "A fully streaming, mobile responsive chatbot powered by OpenRouter free models.",
 };

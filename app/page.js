@@ -7,7 +7,7 @@ const INITIAL_MESSAGES = [
     id: "welcome",
     role: "assistant",
     content:
-      "Hi, I am your OpenRouter free-model chatbot. Ask me anything and I will stream the answer here.",
+      "Hi, I am Suhas Bhairav OpenRouter Free Chat. Ask me anything and I will stream the answer here.",
   },
 ];
 
@@ -152,7 +152,7 @@ export default function Home() {
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-base font-semibold sm:text-lg">
-                OpenRouter Free Chatbot
+                Suhas Bhairav OpenRouter Free Chat
               </h1>
               <p className="truncate text-xs text-[#6f6a62] sm:text-sm">
                 Streaming answers through openrouter/free

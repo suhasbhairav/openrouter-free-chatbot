@@ -1,4 +1,4 @@
-# OpenRouter Free Chatbot
+# Suhas Bhairav OpenRouter Free Chat
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
@@ -6,7 +6,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A beautiful, fully streaming ChatGPT-style chatbot built with Next.js and the OpenRouter SDK. It uses the `openrouter/free` router, which selects from free OpenRouter models while preserving a clean streaming chat experience.
+A beautiful, fully streaming ChatGPT-style chatbot built with Next.js and the OpenRouter SDK. Suhas Bhairav OpenRouter Free Chat uses the `openrouter/free` router, which selects from free OpenRouter models while preserving a clean streaming chat experience.
 
 Created by [Suhas Bhairav](https://suhasbhairav.com).
 

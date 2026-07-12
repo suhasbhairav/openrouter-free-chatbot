@@ -42,7 +42,7 @@ export async function POST(request) {
     apiKey: process.env.OPENROUTER_API_KEY,
     httpReferer:
       process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-    appTitle: "OpenRouter Free Chatbot",
+    appTitle: "Suhas Bhairav OpenRouter Free Chat",
   });
 
   const encoder = new TextEncoder();
