@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# OpenRouter Free Chatbot
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
+[![OpenRouter](https://img.shields.io/badge/OpenRouter-Free%20Models-111111)](https://openrouter.ai/openrouter/free)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+A beautiful, fully streaming ChatGPT-style chatbot built with Next.js and the OpenRouter SDK. It uses the `openrouter/free` router, which selects from free OpenRouter models while preserving a clean streaming chat experience.
+
+Created by [Suhas Bhairav](https://suhasbhairav.com).
+
+## Features
+
+- Token-by-token streaming responses from `app/api/chat/route.js`
+- Mobile responsive ChatGPT-like interface
+- Auto-scrolling message transcript
+- Multiline composer with Enter-to-send and Shift+Enter for new lines
+- Stop-generation control using `AbortController`
+- Empty-state prompt suggestions
+- OpenRouter SDK integration with `openrouter/free`
+- Tailwind CSS 4 styling
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/)
+- [React 19](https://react.dev/)
+- [OpenRouter SDK](https://openrouter.ai/docs/sdks/typescript)
+- [Tailwind CSS 4](https://tailwindcss.com/)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Add your OpenRouter API key:
+
+```bash
+OPENROUTER_API_KEY=sk-or-v1-your-key
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## API Route
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The chatbot streams from:
 
-## Learn More
+```text
+app/api/chat/route.js
+```
 
-To learn more about Next.js, take a look at the following resources:
+The route accepts:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Hello!" }
+  ]
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+It returns a `text/plain` streaming response that the UI reads with `response.body.getReader()`.
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | Yes | Your OpenRouter API key. |
+| `NEXT_PUBLIC_SITE_URL` | No | Used as the OpenRouter HTTP referer. Defaults to `http://localhost:3000`. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
+
+## Deployment
+
+Deploy to Vercel, Netlify, or any platform that supports Next.js App Router. Add `OPENROUTER_API_KEY` to your production environment variables before deploying.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
