@@ -1,102 +1,173 @@
-# Suhas Bhairav OpenRouter Free Chat
+# OpenRouter Free Chatbot
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
-[![OpenRouter](https://img.shields.io/badge/OpenRouter-Free%20Models-111111)](https://openrouter.ai/openrouter/free)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react&logoColor=white)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-SDK-111827?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-Only-f7df1e?style=for-the-badge&logo=javascript&logoColor=111)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-A beautiful, fully streaming ChatGPT-style chatbot built with Next.js and the OpenRouter SDK. Suhas Bhairav OpenRouter Free Chat uses the `openrouter/free` router, which selects from free OpenRouter models while preserving a clean streaming chat experience.
+**A streaming OpenRouter free model chatbot template built with Next.js, React, Tailwind CSS, JavaScript, and the OpenRouter SDK.**
 
-Created by [Suhas Bhairav](https://suhasbhairav.com).
+Built by **[Suhas Bhairav](https://suhasbhairav.com)** as part of the **[AI Templates Marketplace](https://suhasbhairav.com/ai-templates)**.
 
-## Features
+> Enterprise-grade starter template for teams that want a working AI application surface, server-side API isolation, responsive UX, and a clear path from prototype to production.
 
-- Token-by-token streaming responses from `app/api/chat/route.js`
-- Mobile responsive ChatGPT-like interface
-- Auto-scrolling message transcript
-- Multiline composer with Enter-to-send and Shift+Enter for new lines
-- Stop-generation control using `AbortController`
-- Empty-state prompt suggestions
-- OpenRouter SDK integration with `openrouter/free`
-- Tailwind CSS 4 styling
+## Template Links
 
-## Tech Stack
+| Destination | URL |
+| --- | --- |
+| AI Templates Hub | [https://suhasbhairav.com/ai-templates](https://suhasbhairav.com/ai-templates) |
+| This Template Page | [https://suhasbhairav.com/ai-templates/openrouter-free-chatbot](https://suhasbhairav.com/ai-templates/openrouter-free-chatbot) |
+| Creator | [https://suhasbhairav.com](https://suhasbhairav.com) |
 
-- [Next.js 16](https://nextjs.org/)
-- [React 19](https://react.dev/)
-- [OpenRouter SDK](https://openrouter.ai/docs/sdks/typescript)
-- [Tailwind CSS 4](https://tailwindcss.com/)
+## One-Click Deploy
 
-## Getting Started
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsuhasbhairav%2Fopenrouter-free-chatbot&env=OPENROUTER_API_KEY%2CNEXT_PUBLIC_SITE_URL&envDescription=Add+the+server-side+API+keys+required+by+this+template.+These+values+are+stored+as+deployment+environment+variables+and+are+not+committed+to+the+repository.&envLink=https%3A%2F%2Fgithub.com%2Fsuhasbhairav%2Fopenrouter-free-chatbot%23environment-variables)
 
-Install dependencies:
+Use the button above to clone and deploy this template directly from GitHub. The deploy flow will ask for `OPENROUTER_API_KEY`, `NEXT_PUBLIC_SITE_URL` as production environment variables before the app goes live.
 
-```bash
-npm install
-```
+## Executive Overview
 
-Create a local environment file:
+OpenRouter Free Chatbot is designed for builders who need more than a static UI kit. It provides a concrete application pattern with a Next.js frontend, server-side API route, environment-driven provider configuration, and a responsive interface that can be adapted into a SaaS product, internal workflow, customer-facing assistant, or AI operations tool.
 
-```bash
-cp .env.example .env.local
-```
+This template is intentionally structured so product teams can evaluate the interaction model quickly, then harden the implementation with authentication, persistence, monitoring, rate limits, and organization-specific business logic.
 
-Add your OpenRouter API key:
+## Best-Fit Use Cases
 
-```bash
-OPENROUTER_API_KEY=sk-or-v1-your-key
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+- AI assistant SaaS
+- OpenRouter chatbot demo
+- Founder prototype
+- Internal company chatbot
+- Free model AI experimentation
 
-Run the development server:
+## Capability Map
 
-```bash
-npm run dev
-```
+- Streaming text chat
+- OpenRouter free model router
+- Server-side API route
+- Responsive mobile interface
+- Internal chat transcript scrolling
+- Stop generation control
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Search And Discovery Keywords
 
-## API Route
+`AI templates` · `AI template` · `AI starter template` · `AI starter templates` · `AI starter kit` · `AI starter kits` · `AI app starter` · `AI app starters` · `AI app templates` · `AI web app templates` · `AI application templates` · `AI boilerplate` · `AI template marketplace` · `AI templates marketplace` · `free AI template` · `free AI templates` · `free AI starter template` · `free AI starter templates`
 
-The chatbot streams from:
+## Architecture
 
 ```text
-app/api/chat/route.js
+Browser UI
+   ↓
+Next.js App Router page
+   ↓
+POST /api/chat
+   ↓
+Server-side provider call
+   ↓
+Structured response
+   ↓
+Responsive result surface
 ```
 
-The route accepts:
+## Project Structure
+
+- `app/page.js`
+- `app/layout.js`
+- `app/globals.css`
+- `app/api`
+
+## API Surface
+
+| Route | Purpose |
+| --- | --- |
+| `/api/chat` | Runs the chat or assistant interaction. |
+
+## Output Contract
 
 ```json
 {
-  "messages": [
-    { "role": "user", "content": "Hello!" }
-  ]
+  "message": "Assistant response",
+  "model": "provider-model",
+  "metadata": {}
 }
 ```
 
-It returns a `text/plain` streaming response that the UI reads with `response.body.getReader()`.
+## Quick Start
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open the app:
+
+```text
+http://localhost:3000
+```
+
+If port 3000 is already in use:
+
+```bash
+npm run dev -- -p 3001
+```
 
 ## Environment Variables
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `OPENROUTER_API_KEY` | Yes | Your OpenRouter API key. |
-| `NEXT_PUBLIC_SITE_URL` | No | Used as the OpenRouter HTTP referer. Defaults to `http://localhost:3000`. |
+| `OPENROUTER_API_KEY` | Yes | Used server-side to call OpenRouter. |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Used server-side to call OpenAI. |
 
-## Scripts
+## Implementation Notes
+
+- Keep all provider API keys inside server-only routes.
+- Treat the UI as a product workbench, not a throwaway demo screen.
+- Add durable storage only after the core workflow is validated.
+- Keep prompts, model choices, and tool calls auditable.
+- Add explicit human escalation for high-risk or high-value workflows.
+
+## Production Hardening Checklist
+
+| Area | Recommended Upgrade |
+| --- | --- |
+| Authentication | Add Clerk, Auth.js, Supabase Auth, or your identity provider. |
+| Authorization | Scope data and actions by user, team, tenant, or workspace. |
+| Persistence | Store conversations, runs, documents, or generated assets in a database. |
+| Observability | Add structured logs, traces, latency metrics, and error capture. |
+| Cost Controls | Add request quotas, model allowlists, token budgets, and abuse monitoring. |
+| Safety | Add input validation, output review, and domain-specific guardrails. |
+| Deployment | Configure production environment variables in Vercel or your hosting platform. |
+
+## Security Notes
+
+- Never expose provider keys in browser components.
+- Do not commit `.env.local`.
+- Validate request bodies before calling model APIs.
+- Add rate limits before allowing public traffic.
+- Review logs for sensitive data before storing prompts or responses.
+
+## Extension Ideas
+
+- Add streaming responses.
+- Add durable run history.
+- Add workspace-level settings.
+- Add file upload or retrieval where appropriate.
+- Add structured JSON output schemas.
+- Add evaluation fixtures for critical user journeys.
+
+## Internal Marketplace Links
+
+- [AI Templates Hub](https://suhasbhairav.com/ai-templates)
+- [This Template Page](https://suhasbhairav.com/ai-templates/openrouter-free-chatbot)
+
+## Verification
 
 ```bash
-npm run dev
-npm run build
-npm run start
 npm run lint
+npm run build
 ```
-
-## Deployment
-
-Deploy to Vercel, Netlify, or any platform that supports Next.js App Router. Add `OPENROUTER_API_KEY` to your production environment variables before deploying.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT. Use this starter freely, adapt it for your product, and keep the creator attribution where appropriate.
